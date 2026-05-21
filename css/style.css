@@ -1,0 +1,285 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Martel+Sans:wght@200;300;400;600;700;800;900&display=swap');
+*{      /* universal padding 0 and margin 0 */
+    padding: 0;
+    margin: 0;
+    font-style: 'poppins','sans-serif';
+}
+html,body{
+    overflow-x: hidden;     /* full screen always */
+}
+body{
+
+    background-color: black;    /* bgc of screen is black */
+    
+}
+.main{      /* the main screen where the bg image is */
+    background-image: url("../assests/images/BG.jpg");
+    background-position: center center;     /* while window shrinks the center of the backround not change */
+    background-size: cover;     /* if window shrinks then the max width will reach */
+    background-repeat: no-repeat;
+    min-height: 100vh;   /* always 80% of total laptop */
+    position: relative;     /* for its child element to get referernce for the position from this main (parent) */
+}
+.main .box{         /* the black opacity */
+    width: 100%;    /* wrt its parent tag (main) */
+    height: 100%;   /* 100% of its parent tag portion */
+    opacity: .62;   /* for the darkness */
+    background-color: black;
+    position: absolute;     /*so that is lie above the bg image(main) and beacuse we reduce is opacity this became bit transparent*/
+    top: 0;     /* wrt to its parent tag(main) */
+}
+
+nav{    /* for the logo and language section */
+    height: 56px;   /* absolute so then when vindow skring or its parent element shrinks its hight remain same */
+    max-width: 80vw;    /* related to the window width */
+    margin-right:auto;
+    margin-left: auto;
+    display: flex;  /* to align the netflix and buttons in a line */
+    justify-content: space-between;  
+    align-items: center;
+}
+    .img1{ /* netflix logo */
+        margin-top: 30px;   /* absolute scale because dont want to shrink */
+        width: 140px;        /* absolute scale because dont want to shrink */
+        position: relative;  /* to pop it up the screen */
+        z-index: 10;         /* to pop it up the screen */
+    }
+
+.hero{          /* for the center text */
+    font-family: 'Martel Sans', sans-serif;
+
+    height: 100%;       /* 100 of its parent tag which is main so its email and getstart tag will never go outside the main bg */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    position: relative;         /* beacuse HTML follow stack notaion last input first output main is parent of box and main taged to me relative and box taged to be absolute to box will float over main but after that box we descrive hero division beacuse of the stack property my hero devision will automatically overlay the box tag */
+    padding-top: 210px;
+
+}
+.hero> :first-child{        /* notation to call subtag of a parent tag */
+    font-size: 42px;
+  font-weight: 800;
+  text-align: center;       /* no matter how much the window is shrunked the text remain in center */
+}
+.hero> :nth-child(2){
+    font-size: 42px;
+  font-weight: 800;
+  text-align: center;       /* no matter how much the window is shrunked the text remain in center */
+}
+.hero> :nth-child(3){
+    font-size: 16px;
+  font-weight: 600;
+  margin: 10px;
+  text-align: center;       /* no matter how much the window is shrunked the text remain in center */
+}
+.hero> :nth-child(4){
+    font-size: small;
+    font-weight: lighter;
+    text-align: center;         /* no matter how much the window is shrunked the text remain in center */
+    margin: 10px;
+}
+.mail{
+    display: flex;
+    flex-wrap: wrap;           /* when window shrinks the mail box start wraping */
+    margin-bottom: 90px;
+}
+.mail input{
+    padding: 10px;
+    height: 34px;
+    width:325px;
+    background-color: rgba(23,23,23,0.75);
+    border: 1px solid white;
+    border-radius: 5px;
+    position: relative;
+    color:white;
+}
+.mail button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    height: 57px;
+    width: 190px;
+}
+.seperator{
+    margin-top:65px;
+    border: 4px solid rgb(72, 69, 69);
+    position: relative;
+    z-index: 1;
+}
+.languages{
+    margin-top: 20px;
+    padding-left: 30px;
+    width: 120px;
+    height: 32px;
+    border: 1px solid white;
+    color: white;
+    border-radius: 5px;
+    background-color: rgba(23,23,23,0.75);
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+.btn-red{
+    height: 23px;
+    position: relative; /* to pop it up the screen */
+    z-index: 1;
+    background-color: red;
+    border-radius: 5px;
+    color: white;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.btn-red-sm{
+    background-color: red;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.first{
+    display: flex;
+    justify-content: center;
+    max-width: 80vw;
+    margin: auto;
+    color: white;
+    align-items: center;
+}
+.screen1{
+    position: relative;  /* for the reference of my image and video */
+}
+.screen1 img{
+       width: 32vw;
+    height: 100%;
+    position: relative;   /* i put this image after my video to make it realstick because my video is absolute */
+}
+.screen1 video{
+    position: absolute;
+    top: 20.5%;
+    left: 13%;
+    width: 73%;
+    height: 53.5%;
+    object-fit: cover;  /* this is use to cover that portion of the image or video that are within the width or hirght only */
+    object-position: 1px 1px;
+}
+.first> div{
+    display: flex;
+    flex-direction: column;
+}
+.first> div :first-child{
+    font-size: 28px;
+    font-weight: bolder;
+}
+.first> div :nth-child(2){
+    font-size: 18px;
+    font-weight: bold;
+}
+.second
+{
+    display: flex;
+    justify-content: center;
+    max-width: 80vw;
+    margin: auto;
+    color: white;
+    align-items: center;
+}
+.second :nth-child(2){
+    display: flex;
+    flex-direction: column;
+}
+.second :nth-child(2) :nth-child(1){
+    font-size: 28px;
+    font-weight: bolder;
+}
+.second :nth-child(2) :nth-child(2){
+    font-size: 18px;
+    font-weight: bold;
+}
+.faq{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    margin: 30px; 
+}
+h1{
+    font-family: 'Martel Sans', sans-serif;
+    padding-left: 50px;
+}
+.box_ques{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+}
+.box_ques .ques:hover{    /* when your cursor reached the point your properties changes */
+        transition: all 0.2s ease-in-out;    
+    background-color: rgba(84, 84, 84, 0.75);
+}
+.box_ques .ques{
+    background-color: rgb(45, 45, 47);
+    margin:3px;
+    display: flex;
+    align-items: center;
+    width: 85vw;
+    height: 60px;
+    border: 2px solid black;
+    padding: 5px;
+    padding-left: 30px;
+    padding-top: 10px;
+    font-size: 22px;
+    font-family: 'Martel Sans', sans-serif;
+    position: relative;
+    justify-content: space-between;
+    padding-right: 20px;
+    cursor: pointer;   /* your cursor for that perticular tag will change */
+}
+.ques img{
+    color: white;
+    width: 20px;
+    height: 20px;
+}
+
+.faq .lastmail{
+    font-family: 'Martel Sans', sans-serif;
+    display: flex;
+    flex-direction: column;
+    margin: 50px;
+    text-align: center;
+    flex-wrap: wrap;
+    margin-bottom: 0px;
+}
+
+footer{
+    font-family: 'Martel Sans', sans-serif;
+    font-size: small;
+    margin: 20px;
+    margin-left: 100px;
+    padding: 30px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 80vw;
+}
+.q{
+    margin: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.q div div{
+    margin: 7px;
+    color: white;
+}
+.final .languages{
+    height: 35px;
+    width: 120px;
+    margin-left: 20px;
+    padding-left: 30px;
+}
+a{
+    color: white;
+}
